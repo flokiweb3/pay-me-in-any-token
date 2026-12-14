@@ -3,7 +3,7 @@ var $=function(id){return document.getElementById(id)};
 var DEMO="4LMc5pYPHk2PTYQNg1vUhkE84U9Ft8RDEL28tWk45ybY";
 var B58=/^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 var COLORS={USDC:"#2775ca",USDT:"#26a17b",SOL:"#9945ff",JUP:"#c7f284",BONK:"#f7a531",WIF:"#c9a27e",POPCAT:"#f2d29b",MEW:"#e8b48c",PYTH:"#7a5af8"};
-var state={fiat:"eur",sym:"€",quote:null,sel:null,pay:null,lock:0,timer:null,poll:null};
+var state={fiat:"eur",sym:"€",quote:null,sel:null,pay:null,lock:0,timer:null,poll:null,refreshes:0};
 var fiats=[["eur","€","EUR"],["usd","$","USD"],["gbp","£","GBP"],["ngn","₦","NGN"],["php","₱","PHP"],["inr","₹","INR"],["pkr","Rs","PKR"],["myr","RM","MYR"],["cad","C$","CAD"],["aud","A$","AUD"]];
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fmtAmt(a){var p=String(a).split(".");p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");return p.join(".")}
@@ -68,7 +68,7 @@ function startLock(){clearInterval(state.timer);state.lock=60;tick();state.timer
 function tick(){$("lock-txt").textContent=state.lock>0?"Price locked for "+state.lock+"s":"Refreshing price…";
   $("bar").style.width=(state.lock/60*100)+"%";
   if(state.lock<=0){clearInterval(state.timer);if(state.sel)refreshAll();return}state.lock--}
-async function refreshAll(){
+async function refreshAll(){state.refreshes++;
   try{var r=await fetch("/api/quote?fiat="+state.fiat+"&amount="+price());var d=await r.json();if(r.ok){state.quote=d;renderList()}}catch(e){}
   pick(state.sel,true)}
 function setStatus(k,t,link){var s=$("status");s.className="status "+k;
