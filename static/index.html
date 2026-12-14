@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pay Me in Any Token · crypto checkout for small shops</title>
+<meta name="description" content="Type a price in your own currency. See exactly how much SOL, USDC, BONK or JUP your customer pays, whether each token is easy to swap, and get a Solana Pay QR code that says Paid when the money arrives.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%2314f195%22/%3E%3Ctext x=%228%22 y=%2224%22 font-size=%2220%22 font-weight=%22bold%22 fill=%22%230b0f14%22%3E%E2%82%AC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo">€→◎</div>
+    <div>
+      <h1>Pay Me in <b>Any Token</b></h1>
+      <p class="tag">Set your price in your own money. Your customer pays in crypto. No exchange-rate math.</p>
+    </div>
+  </div>
+  <a class="cg" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener" title="Prices by CoinGecko API"><span>Prices by</span><img src="/static/brand/coingecko-api-lockup-dark.svg" alt="CoinGecko API"></a>
+</header>
+<main class="grid">
+  <section class="card" id="setup">
+    <div class="step"><span class="n">1</span><h2>Your price</h2></div>
+    <label for="shop">Shop name</label>
+    <input id="shop" value="Corner Coffee Shop" maxlength="40">
+    <label for="wallet">Your Solana wallet address <span class="muted">(where the money goes)</span></label>
+    <div class="row"><input id="wallet" placeholder="Paste your wallet address" spellcheck="false" autocomplete="off"><button type="button" class="ghost" id="demo">Use demo</button></div>
+    <p class="hint" id="wallet-hint">This is public, like a bank account number. Never share your secret phrase.</p>
+    <label>Your currency</label>
+    <div class="cur" id="cur"></div>
+    <label for="price">Price</label>
+    <div class="price"><span id="sym">€</span><input id="price" inputmode="decimal" value="12"></div>
+    <button id="go" class="primary">Show payment options</button>
+    <p class="err" id="err"></p>
+  </section>
+  <section class="card" id="list">
+    <div class="step"><span class="n">2</span><h2>Customer can pay with</h2></div>
+    <p class="muted" id="list-meta">Enter a price to see the exact amount in each token.</p>
+    <div id="tokens"></div>
+  </section>
+  <section class="card" id="checkout">
+    <div class="step"><span class="n">3</span><h2>Scan to pay</h2></div>
+    <div id="co-empty" class="empty">Pick a token on the left. A QR code for that exact amount appears here.</div>
+    <div id="co" class="hidden">
+      <div class="co-amt"><div class="big" id="co-amount"></div><div class="muted" id="co-fiat"></div></div>
+      <div class="qr" id="qr"></div>
+      <a class="wallet-btn" id="open" href="#">Open in wallet</a>
+      <div class="lock"><div class="bar"><i id="bar"></i></div><span id="lock-txt">Price locked for 60s</span></div>
+      <div class="status wait" id="status"><span class="spin"></span><span id="status-txt">Waiting for payment…</span></div>
+      <p class="tiny muted" id="co-ref"></p>
+    </div>
+  </section>
+</main>
+<section class="how" id="how">
+  <h3>How it works</h3>
+  <ol>
+    <li><b>Live prices.</b> CoinGecko API turns your price into each token, and the onchain Solana price double-checks it.</li>
+    <li><b>Easy to swap?</b> We look at each token's biggest Solana trading pools (SOL, USDC or USDT pairs) so you know if you can turn it into cash without losing value.</li>
+    <li><b>Solana Pay.</b> The QR code is a standard Solana Pay request any Solana wallet can scan, with a one-time reference key.</li>
+    <li><b>Paid ✓.</b> We watch the Solana network for that reference key and check the amount that landed in your wallet.</li>
+  </ol>
+  <p class="foot muted">Prices by CoinGecko API · Solana Pay · Not financial advice. Crypto prices move; amounts are locked for 60 seconds, then refresh. Next step: auto-convert every payment to USDC.</p>
+</section>
+<script src="/static/app.js"></script>
+</body>
+</html>

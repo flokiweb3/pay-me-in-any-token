@@ -1,0 +1,15 @@
+[project]
+name = "pay-me-in-any-token"
+version = "0.1.0"
+requires-python = ">=3.12"
+description = "A one-screen crypto checkout for small shops: price in your own currency, get paid in any Solana token via Solana Pay."
+dependencies = [
+  "fastapi==0.140.13",
+  "uvicorn>=0.30",
+  "httpx>=0.27",
+  "segno>=1.6",
+]
+
+# Official Vercel FastAPI entrypoint. Locally: uvicorn app.main:app
+[tool.vercel]
+entrypoint = "app.main:app"
